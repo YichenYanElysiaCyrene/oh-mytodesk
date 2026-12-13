@@ -1,0 +1,30 @@
+[project]
+name = "oh-mytodesk"
+version = "0.2.0"
+description = "oh-mytodesk: Dual-SSH Collaborative Workspace & Visual Remote Desktop Client"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "asyncssh>=2.18.0",
+    "python-multipart>=0.0.12",
+    "pywebview>=5.3.2",
+    "pillow>=11.0.0",
+    "mss>=9.0.2",
+    "pywinpty>=3.1.2",
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--basetemp=.pytest_tmp"
+testpaths = ["tests"]

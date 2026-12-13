@@ -1,0 +1,23 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_tmp/
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+oh-mytodesk-Windows-x64.zip
+
+# Local runtime / user data
+data/
+.env
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>oh-mytodesk — 使用指南与典型场景手册</title>
+  <style>
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-root: #0b0c0e;
+      --bg-chrome: rgba(17, 18, 22, 0.88);
+      --bg-panel: #13151a;
+      --bg-surface: #171a21;
+      --bg-elevated: #1e222b;
+      --border: #232732;
+      --border-strong: #323846;
+      --text-primary: #eef0f4;
+      --text-secondary: #9299a8;
+      --text-muted: #606776;
+      --cta-bg: #f2f4f8;
+      --cta-fg: #0b0c0e;
+      --accent: #3b82f6;
+      --ok: #22c55e;
+      --dot-grid: rgba(255, 255, 255, 0.045);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-root: #f4f5f7;
+      --bg-chrome: rgba(236, 238, 242, 0.9);
+      --bg-panel: #ffffff;
+      --bg-surface: #f9fafb;
+      --bg-elevated: #f1f3f6;
+      --border: #dcdfe6;
+      --border-strong: #c4c9d4;
+      --text-primary: #111318;
+      --text-secondary: #525866;
+      --text-muted: #858d9e;
+      --cta-bg: #111318;
+      --cta-fg: #ffffff;
+      --accent: #2563eb;
+      --ok: #16a34a;
+      --dot-grid: rgba(17, 19, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-root);
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text-primary);
+      font-family: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, kbd, .mono {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11.5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .hidden { display: none !important; }
+    svg.ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 52px;
+      background: var(--bg-chrome);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: color 0.14s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: all 0.14s;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn-primary { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+    .btn-primary:hover { opacity: 0.9; background: var(--cta-bg); }
+    .btn-icon { width: 28px; padding: 0; justify-content: center; }
+
+    /* Container & Hero */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .hero {
+      padding: 32px;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-eyebrow {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    .hero p {
+      max-width: 720px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    /* Section */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-num {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 3-col Quick Start */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-kicker {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .card h3 { font-size: 14.5px; font-weight: 700; }
+    .card p { font-size: 13px; color: var(--text-secondary); }
+    .code-block {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    /* Interactive Scenario Playbooks */
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sc-tab {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .sc-tab:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .sc-tab.active { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+
+    .scenario-stage {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .scenario-stage { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    .sc-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .sc-summary { color: var(--text-secondary); font-size: 13.5px; margin-bottom: 14px; }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+    .step-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .diagram-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .diagram-label {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .flow-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flow-node {
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .flow-arrow {
+      text-align: center;
+      color: var(--text-muted);
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+    }
+    .tip-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 9px 11px;
+      border-left: 2px solid var(--accent);
+      background: var(--bg-elevated);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Shortcuts Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    th {
+      background: var(--bg-surface);
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* FAQ */
+    details {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    details p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-box">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"></rect><line x1="12" y1="4" x2="12" y2="18"></line><polyline points="6.5 9 8.8 11 6.5 13"></polyline></svg>
+        </span>
+        <span>oh-mytodesk</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#quickstart" data-i18n="nav_qs">快速上手</a>
+        <a href="#sshkey" data-i18n="nav_key">SSH 密钥与多系统</a>
+        <a href="#scenarios" data-i18n="nav_sc">典型使用场景</a>
+        <a href="#shortcuts" data-i18n="nav_kb">快捷键</a>
+        <a href="#faq" data-i18n="nav_faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="btnLang" class="btn mono" onclick="guide.toggleLang()">EN</button>
+        <button id="btnTheme" class="btn btn-icon" onclick="guide.toggleTheme()" title="Toggle Theme">
+          <svg class="ico ico-sun hidden" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="/" class="btn btn-primary" data-i18n="nav_back">返回工作台</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">OH-MYTODESK · USER PLAYBOOK v0.2</div>
+      <h1 data-i18n="hero_title">双路 SSH 协同工作台 &amp; 可视化屏幕远控使用指南</h1>
+      <p data-i18n="hero_desc">
+        oh-mytodesk 将 Orca 风格的多面板并发终端、SFTP 跨机流式文件互传与 ToDesk 风格的加密隧道桌面远控合而为一。本指南汇总了快速启动方式、5 大高频实战使用场景与全局快捷键。
+      </p>
+      <div class="hero-pills">
+        <span class="tag">Dual-SSH PTY</span>
+        <span class="tag">SFTP A ⇄ B Streaming</span>
+        <span class="tag">SSH-Tunneled Remote Desktop</span>
+        <span class="tag">Linux GPU Telemetry</span>
+        <span class="tag">Dark / Light · 中文 / EN</span>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section">
+      <div class="section-head">
+        <h2 data-i18n="qs_heading">三步快速上手</h2>
+        <span class="section-num">01 / QUICK START</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-kicker">STEP 01</div>
+          <h3 data-i18n="qs_s1_t">启动桌面客户端</h3>
+          <p data-i18n="qs_s1_d">双击根目录 launch_oh_mytodesk.bat 或 dist\oh-mytodesk\oh-mytodesk.exe 直接打开独立桌面窗口，或用命令行调试：</p>
+          <pre class="code-block"><code>uv run python oh_mytodesk_entry.py --mode desktop</code></pre>
+        </div>
+        <div class="card">
+          <div class="card-kicker">STEP 02</div>
+          <h3 data-i18n="qs_s2_t">首屏双通道连接</h3>
+          <p data-i18n="qs_s2_d">从下拉框一键套用 ~/.ssh/config 主机或手动输入 IP/账号；想零配置体验可直接点击「免配置本机双通道演练」。</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">STEP 03</div>
+          <h3 data-i18n="qs_s3_t">自由切换视图与主题</h3>
+          <p data-i18n="qs_s3_d">使用 Ctrl+1/2/3 在「终端模式 / 屏幕控制 / 全景分屏」间秒切；按 Ctrl+Shift+T 切换黑白主题，点右上角切换中英文。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SSH Key Auth & Multi-OS Compatibility -->
+    <section id="sshkey" class="section">
+      <div class="section-head">
+        <h2 data-i18n="key_heading">SSH 私钥连接方式 &amp; 多系统支持矩阵</h2>
+        <span class="section-num">02 / SSH KEY &amp; OS</span>
+      </div>
+      <div id="sshKeyCards" class="grid-3"></div>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="os_col1">目标系统 (被控端)</th>
+            <th data-i18n="os_col2">SSH 终端 &amp; 广播</th>
+            <th data-i18n="os_col3">SFTP &amp; A⇄B 直传</th>
+            <th data-i18n="os_col4">可视化屏幕控制</th>
+            <th data-i18n="os_col5">硬件 / GPU 遥测</th>
+          </tr>
+        </thead>
+        <tbody id="osMatrixBody"></tbody>
+      </table>
+      <div id="osHostNote" class="tip-note"></div>
+    </section>
+
+    <!-- Interactive Scenario Playbooks -->
+    <section id="scenarios" class="section">
+      <div class="section-head">
+        <h2 data-i18n="sc_heading">五大典型使用场景（点击切换）</h2>
+        <span class="section-num">03 / SCENARIOS</span>
+      </div>
+
+      <div id="scenarioTabs" class="scenario-tabs"></div>
+      <div id="scenarioStage" class="scenario-stage"></div>
+    </section>
+
+    <!-- Keyboard Shortcuts -->
+    <section id="shortcuts" class="section">
+      <div class="section-head">
+        <h2 data-i18n="kb_heading">桌面级快捷键速查</h2>
+        <span class="section-num">03 / SHORTCUTS</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="kb_col1">快捷键</th>
+            <th data-i18n="kb_col2">作用范围</th>
+            <th data-i18n="kb_col3">功能说明</th>
+          </tr>
+        </thead>
+        <tbody id="shortcutsBody"></tbody>
+      </table>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="section-head">
+        <h2 data-i18n="faq_heading">常见问题解答</h2>
+        <span class="section-num">04 / FAQ</span>
+      </div>
+      <div id="faqList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <footer>oh-mytodesk · Dual-SSH Collaborative Workspace &amp; Visual Remote Control</footer>
+  </main>
+
+  <script>
+    const GUIDE_DATA = {
+      zh: {
+        nav_qs: "快速上手", nav_key: "SSH 密钥与多系统", nav_sc: "典型使用场景", nav_kb: "快捷键", nav_faq: "常见问题", nav_back: "返回工作台",
+        key_heading: "SSH 私钥连接方式 & 多系统支持矩阵",
+        os_col1: "目标系统 (被控端)", os_col2: "SSH 终端 & 广播", os_col3: "SFTP & A⇄B 直传", os_col4: "可视化屏幕控制", os_col5: "硬件 / GPU 遥测",
+        os_host_note: "主控端运行支持：Windows 提供独立 oh-mytodesk.exe 原生桌面窗口；macOS / Linux 可通过 uv run python oh_mytodesk_entry.py --mode web 以网页模式运行并控制远端主机。",
+        ssh_key_ways: [
+          ["WAY 01", "界面直接填私钥路径", "填写 IP、端口(22)、用户名，登录密码留空，将私钥完整路径填入「私钥路径 IdentityFile」；若私钥设了加密口令则填右侧「私钥口令」。", "C:\\Users\\<用户名>\\.ssh\\id_ed25519"],
+          ["WAY 02", "托管到系统 ssh-agent（推荐）", "执行 ssh-add 托管私钥后，状态栏显示 Agent 密钥数，连接时私钥路径与密码均可留空，自动免密认证。", "ssh-add C:\\path\\to\\id_ed25519"],
+          ["WAY 03", "写入 ~/.ssh/config 自动识别", "将 Host、HostName、User、IdentityFile 写入 ~/.ssh/config，oh-mytodesk 启动即自动读取，一键套用。", "Host my-box\n  HostName 192.168.1.100\n  IdentityFile ~/.ssh/id_ed25519"]
+        ],
+        os_matrix: [
+          ["Windows", "完整支持", "完整支持", "完整支持（远端运行 oh-mytodesk 走 SSH 隧道；也支持 RDP 隧道）", "完整支持（CPU / 内存 / 磁盘 / GPU / 进程）"],
+          ["Linux", "完整支持", "完整支持", "部分支持（X11 装有 scrot/import/ffmpeg 可看画面；键鼠暂仅 Windows）", "完整支持（无桌面自动切换 GPU 算力大屏）"],
+          ["macOS", "完整支持", "完整支持", "暂未支持（键鼠与剪贴板目前基于 Win32 API）", "暂未支持（遥测目前适配 Linux / Windows）"]
+        ],
+        hero_title: "双路 SSH 协同工作台 & 可视化屏幕远控使用指南",
+        hero_desc: "oh-mytodesk 将 Orca 风格的多面板并发终端、SFTP 跨机流式文件互传与 ToDesk 风格的加密隧道桌面远控合而为一。本指南汇总了快速启动方式、5 大高频实战使用场景与全局快捷键。",
+        qs_heading: "三步快速上手",
+        qs_s1_t: "启动桌面客户端",
+        qs_s1_d: "双击根目录 launch_oh_mytodesk.bat 或 dist\\oh-mytodesk\\oh-mytodesk.exe 直接打开独立桌面窗口，或用命令行调试：",
+        qs_s2_t: "首屏双通道连接",
+        qs_s2_d: "从下拉框一键套用 ~/.ssh/config 主机或手动输入 IP/账号；想零配置体验可直接点击「免配置本机双通道演练」。",
+        qs_s3_t: "自由切换视图与主题",
+        qs_s3_d: "使用 Ctrl+1/2/3 在「终端模式 / 屏幕控制 / 全景分屏」间秒切；按 Ctrl+Shift+T 切换黑白主题，点右上角切换中英文。",
+        sc_heading: "五大典型使用场景（点击切换）",
+        kb_heading: "桌面级快捷键速查", kb_col1: "快捷键", kb_col2: "作用范围", kb_col3: "功能说明",
+        faq_heading: "常见问题解答",
+        diagram_title: "典型工作流拓扑",
+        scenarios: [
+          {
+            tab: "1. 双机同步运维",
+            title: "场景一：双服务器并行运维与环境对齐",
+            summary: "同时连接测试机（SSH A）与生产/备用机（SSH B），无需来回切换窗口，敲一次命令即可在两台主机同步执行并直观对比输出差异。",
+            steps: [
+              "在首屏分别将两台服务器填入「通道 A」与「通道 B」，选择「终端协同模式」启动。",
+              "勾选顶栏右上角的「同步输入」（或在底部快捷命令栏选择「广播 A + B」）。",
+              "执行 git pull、docker ps、nvidia-smi 等巡检或部署命令，左右两栏同步滚动输出对比。",
+              "鼠标框选报错日志直接按 Ctrl+C 复制，未选中时 Ctrl+C 正常中断进程。"
+            ],
+            nodes: [
+              ["单次键盘输入 / 快捷指令", "Broadcast ON"],
+              ["SSH A · 测试/主节点", "实时并行执行"],
+              ["SSH B · 生产/从节点", "左右同屏对比"]
+            ],
+            tip: "底部快捷命令栏支持按 ↑ / ↓ 方向键回溯历史下发过的广播命令。"
+          },
+          {
+            tab: "2. 跨机流式直传 (A ⇄ B)",
+            title: "场景二：开发机与算力服务器 SFTP 免中转直传",
+            summary: "需要把主机 A 上的代码包、数据集或模型权重传给主机 B 时，无需先下载到本地再手动上传，直接走 256KB 分块流式通道一键对传。",
+            steps: [
+              "确保 SSH A 与 SSH B 均已在线连接，点击左侧工具轨道的「SFTP 文件」图标。",
+              "先切换下拉框进入目标主机（如 SSH B）的目标存放目录（oh-mytodesk 会记住各槽位当前路径）。",
+              "再切回源主机（SSH A）找到目标文件，点击文件右侧的「⇄ 跨机直传」图标即可开始流式传输。",
+              "日常向单台主机传文件时，直接从资源管理器拖拽一个或多个文件到左侧列表区域即可批量上传。"
+            ],
+            nodes: [
+              ["源主机 SSH A (SFTP 读取)", "256KB Chunk"],
+              ["oh-mytodesk 内存流式桥接", "零磁盘中转"],
+              ["目标主机 SSH B (当前目录)", "直接落盘写入"]
+            ],
+            tip: "内置路径安全保护，支持新建文件夹、重命名与删除，并禁止误删根目录或用户主目录。"
+          },
+          {
+            tab: "3. SSH 隧道穿透控屏",
+            title: "场景三：免公网端口远程控制另一台 Windows 电脑",
+            summary: "针对实验室台式机、宿舍电脑或无原生 RDP 服务端的 Windows 家庭版，只要能 SSH 连上且对方运行 oh-mytodesk，即可通过 SSH 加密隧道像 ToDesk 一样实时控屏。",
+            steps: [
+              "在被控端 Windows 电脑上打开 oh-mytodesk（确保顶栏「允许受控」已勾选）。",
+              "在本机 oh-mytodesk 中通过 SSH 连接到对方电脑，并按 Ctrl+2 切换到「屏幕控制」。",
+              "点击「开启控屏」，系统自动通过 SFTP 读取伴侣凭证并建立 SSH 本地加密端口转发投射实时桌面。",
+              "默认开启「防误触锁」拦截 Win+L 锁屏与 Alt+F4；输入中文可点「发送文本」直接 Unicode 键入，不覆盖远端剪贴板。"
+            ],
+            nodes: [
+              ["本机 oh-mytodesk 画布", "键鼠 / 滚轮 / 热键"],
+              ["SSH Local Port Forward", "端到端加密 · 免公网端口"],
+              ["远端 oh-mytodesk 伴侣", "MSS 抓屏 + Win32 原生输入"]
+            ],
+            tip: "若远端也开启了原生 3389 远程桌面，可点击工具栏「RDP 隧道」自动加密转发并唤起 mstsc。"
+          },
+          {
+            tab: "4. Linux GPU 算力监控",
+            title: "场景四：无图形桌面 Linux GPU 服务器实时遥测",
+            summary: "连接实验室 3090/4090/A100 等无头 Linux 服务器训练模型时，无需在终端反复敲 watch nvidia-smi，自动切换为直观的可视化硬件大屏。",
+            steps: [
+              "在通道 A 或 B 连入 Linux GPU 服务器，按 Ctrl+2 进入屏幕控制或按 Ctrl+3 进入全景分屏。",
+              "点击「开启控屏」或「算力监控」，系统检测到无 X11 桌面后自动切换至 Telemetry HUD。",
+              "实时监控 CPU 负载、内存占用、系统磁盘、在线时长、每张 NVIDIA GPU 利用率/显存/温度/功耗及 Top 5 高负载进程。",
+              "可结合全景分屏：左侧终端跑训练脚本，右侧大屏实时盯着显存与温度曲线。"
+            ],
+            nodes: [
+              ["SSH 通道安全轮询", "2.5s 实时刷新"],
+              ["/proc/stat · free · df · ps", "系统核心指标"],
+              ["nvidia-smi CSV 遥测", "多卡显存 / 温度 / 功耗"]
+            ],
+            tip: "即使是有桌面的 Windows/Linux 主机，也随时可点顶栏「算力监控」手动切换查看系统与进程遥测。"
+          },
+          {
+            tab: "5. 全景分屏协同调试",
+            title: "场景五：敲命令 + 看画面 + 传文件同屏联动",
+            summary: "开发桌面软件、跑可视化仿真或调试远程浏览器时，使用全景分屏模式把终端、SFTP 和实时控屏收纳在同一个原生窗口里。",
+            steps: [
+              "按快捷键 Ctrl+3 切换到「全景分屏」模式。",
+              "拖动侧边栏边缘或中间分割线自由分配终端与屏幕画布宽度；不需要侧边栏时按 Ctrl+B 一键收起。",
+              "在中间终端启动服务或脚本，右侧实时观看画面反馈，必要时点「暂停」或「截屏」保存现场 PNG。",
+              "夜间或强光环境下按 Ctrl+Shift+T 一键切换黑曜石深色 / 雪花石浅色主题。"
+            ],
+            nodes: [
+              ["左侧 (可折叠)", "主机搜索 / SFTP 拖拽文件"],
+              ["中间 (上下双终端)", "SSH A + SSH B 并发调试"],
+              ["右侧 (实时画布/HUD)", "屏幕远控或算力遥测"]
+            ],
+            tip: "在终端右上角点击显示器图标，可快速把该主机设为右侧远控目标。"
+          }
+        ],
+        shortcuts: [
+          ["Ctrl + B", "全局", "折叠 / 展开左侧主机与 SFTP 侧边栏"],
+          ["Ctrl + 1 / 2 / 3", "全局", "一键切换 终端模式 / 屏幕控制 / 全景分屏"],
+          ["Ctrl + Shift + T", "全局", "实时切换 深色黑曜石 / 浅色雪花石（黑白）主题"],
+          ["Ctrl + C", "终端内", "有选中文本时自动复制；无选中时发送 SIGINT 中断"],
+          ["Ctrl + Shift + V", "终端内", "粘贴剪贴板文本至终端（同步输入开启时双端同步）"],
+          ["↑ / ↓", "快捷命令栏", "回溯历史执行过的快捷/广播命令"],
+          ["Esc", "弹窗内", "快速关闭当前输入框或确认对话框"]
+        ],
+        faqs: [
+          ["在本机演练测试「屏幕控制」时需要注意什么？", "本机连本机控屏会产生画中画效果，测试观看画面前建议先取消勾选顶栏「允许受控」或画布工具栏「键鼠控制」，避免鼠标在画中画内循环点击自己。"],
+          ["为什么远端电脑没运行 oh-mytodesk 时看不到画面？", "oh-mytodesk 的免公网控屏依赖远端伴侣通过 SSH 隧道传输画面。若远端未开启伴侣，系统会自动降级至算力监控面板，您也可直接点击工具栏「RDP 隧道」或顶栏「ToDesk」进行远控。"],
+          ["软件会保存我的 SSH 明文密码吗？", "不会。勾选「保存主机地址预设」仅将主机名、IP、端口、用户名与私钥路径保存在 ~/.oh-mytodesk/saved_hosts.json，明文密码与私钥口令绝不落盘。"]
+        ]
+      },
+      en: {
+        nav_qs: "Quick Start", nav_key: "SSH Keys & OS", nav_sc: "Scenarios", nav_kb: "Shortcuts", nav_faq: "FAQ", nav_back: "Open App",
+        key_heading: "SSH Private Key Connection & Multi-OS Support Matrix",
+        os_col1: "Target OS (Remote)", os_col2: "SSH Terminal & Sync", os_col3: "SFTP & A⇄B Relay", os_col4: "Visual Remote Screen", os_col5: "Hardware / GPU HUD",
+        os_host_note: "Controller Host Support: Windows ships with a standalone oh-mytodesk.exe desktop app; macOS & Linux can run via `uv run python oh_mytodesk_entry.py --mode web` to control remote machines.",
+        ssh_key_ways: [
+          ["WAY 01", "Enter Private Key Path Directly", "Fill in Host IP, Port (22), and Username, leave Password blank, and enter the full path in IdentityFile (plus Passphrase if encrypted).", "C:\\Users\\<user>\\.ssh\\id_ed25519"],
+          ["WAY 02", "Load into ssh-agent (Recommended)", "Run ssh-add once to load your key into the OS agent. Once the status bar shows Agent keys, leave both Key Path and Password blank.", "ssh-add C:\\path\\to\\id_ed25519"],
+          ["WAY 03", "Add to ~/.ssh/config", "Define Host, HostName, User, and IdentityFile in ~/.ssh/config. oh-mytodesk automatically parses and lists it for one-click connect.", "Host my-box\n  HostName 192.168.1.100\n  IdentityFile ~/.ssh/id_ed25519"]
+        ],
+        os_matrix: [
+          ["Windows", "Full Support", "Full Support", "Full Support (SSH companion tunnel with mouse/KB/Unicode + RDP tunnel)", "Full Support (CPU / RAM / Disk / GPU / Procs)"],
+          ["Linux", "Full Support", "Full Support", "Partial (X11 live view via scrot/import/ffmpeg; remote input Windows-only)", "Full Support (Auto GPU Telemetry HUD)"],
+          ["macOS", "Full Support", "Full Support", "Not Yet Supported (Input/clipboard currently uses Win32 API)", "Not Yet Supported (Probes target Linux / Windows)"]
+        ],
+        hero_title: "Dual-SSH Collaborative Workspace & Visual Remote Control Playbook",
+        hero_desc: "oh-mytodesk unifies Orca-style split SSH terminals, streaming A ⇄ B SFTP file relay, and ToDesk-style SSH-tunneled remote desktop control in one precision desktop client.",
+        qs_heading: "Get Started in 3 Steps",
+        qs_s1_t: "Launch Desktop Client",
+        qs_s1_d: "Double-click launch_oh_mytodesk.bat or dist\\oh-mytodesk\\oh-mytodesk.exe for the native WebView2 window, or run from CLI:",
+        qs_s2_t: "Configure Dual Channels",
+        qs_s2_d: "Pick presets auto-loaded from ~/.ssh/config or enter host details manually. Click \"Instant Local Dual Demo\" to try everything with zero setup.",
+        qs_s3_t: "Switch Views, Theme & Language",
+        qs_s3_d: "Use Ctrl+1/2/3 for Terminal / Screen / Split views, Ctrl+Shift+T for Dark/Light theme, and the top-right toggle for Chinese / English.",
+        sc_heading: "5 Practical Usage Scenarios",
+        kb_heading: "Desktop Keyboard Shortcuts", kb_col1: "Shortcut", kb_col2: "Scope", kb_col3: "Action",
+        faq_heading: "Frequently Asked Questions",
+        diagram_title: "Workflow Architecture",
+        scenarios: [
+          {
+            tab: "1. Dual-Host Sync Ops",
+            title: "Scenario 1: Parallel Multi-Server Operations & Diffing",
+            summary: "Connect staging (SSH A) and production (SSH B) side-by-side, toggle Sync Input, and type once to execute and compare outputs live.",
+            steps: [
+              "Configure both servers in Slot A and Slot B on the Launchpad and enter Terminal Workspace.",
+              "Enable \"Sync Input\" in the top bar (or choose \"Broadcast (A + B)\" in the bottom quick command bar).",
+              "Run git pull, docker ps, or environment checks once and visually inspect both panes side-by-side.",
+              "Select terminal text and press Ctrl+C to copy; press Ctrl+C with no selection to send standard SIGINT."
+            ],
+            nodes: [
+              ["Single Keystroke / Command", "Broadcast ON"],
+              ["SSH A · Staging / Node 1", "Live Execution"],
+              ["SSH B · Prod / Node 2", "Side-by-Side Diff"]
+            ],
+            tip: "Use ↑ / ↓ arrow keys inside the bottom command bar to cycle through your recent broadcast history."
+          },
+          {
+            tab: "2. SFTP Relay (A ⇄ B)",
+            title: "Scenario 2: Zero-Hop Streaming SFTP Transfer Across Hosts",
+            summary: "Move datasets, build artifacts, or model checkpoints directly from Host A to Host B via 256KB chunked streaming—no local download required.",
+            steps: [
+              "Connect both SSH A and SSH B, then open the SFTP Explorer in the left Activity Rail.",
+              "Switch to the destination slot (e.g. SSH B) and navigate to the target directory.",
+              "Switch back to the source slot (SSH A) and click the ⇄ Relay button next to any file to stream it directly across.",
+              "For local uploads, drag and drop one or multiple files directly onto the SFTP file list."
+            ],
+            nodes: [
+              ["Source Host SSH A (SFTP)", "256KB Chunks"],
+              ["oh-mytodesk Stream Bridge", "Zero Disk Staging"],
+              ["Target Host SSH B (Current Dir)", "Direct Write"]
+            ],
+            tip: "Built-in path guards protect root and home directories while supporting New Folder, Rename, and Delete."
+          },
+          {
+            tab: "3. SSH Tunnel Remote Desktop",
+            title: "Scenario 3: Control Remote Windows Desktops Without Public Ports",
+            summary: "Works even on Windows Home Edition without native RDP Server—run oh-mytodesk on the peer machine and tunnel live screen + input over SSH.",
+            steps: [
+              "Open oh-mytodesk on the remote Windows machine (ensure \"Allow Control\" is enabled).",
+              "Connect to that machine via SSH in your local oh-mytodesk and press Ctrl+2 for Screen mode.",
+              "Click \"Start Stream\": oh-mytodesk reads the companion token over SFTP and establishes an encrypted SSH local port forward.",
+              "Safe Lock blocks Win+L and Alt+F4 by default; use \"Type Text\" to inject Unicode/CJK text via Win32 SendInput without touching the clipboard."
+            ],
+            nodes: [
+              ["Local oh-mytodesk Viewport", "Mouse / Wheel / Hotkeys"],
+              ["SSH Local Port Forward", "Encrypted · No Public Port"],
+              ["Remote oh-mytodesk Companion", "MSS Capture + Win32 Input"]
+            ],
+            tip: "If the remote Windows machine enables RDP (3389), click \"RDP Tunnel\" to forward 3389 over SSH and launch mstsc automatically."
+          },
+          {
+            tab: "4. Linux GPU Telemetry",
+            title: "Scenario 4: Headless Linux GPU Server Live Telemetry HUD",
+            summary: "Monitor RTX 3090/4090/A100 training servers with real-time CPU, RAM, Disk, VRAM, GPU Temp/Power, and Top Processes instead of spamming watch nvidia-smi.",
+            steps: [
+              "Connect to your headless Linux GPU server in Slot A or Slot B.",
+              "Press Ctrl+2 (Screen) or Ctrl+3 (Split View) and click \"Start Stream\" or \"Telemetry\".",
+              "oh-mytodesk automatically detects headless Linux and displays the live Telemetry HUD.",
+              "Pair with Split View to run training scripts in the terminal while watching VRAM and temperature live."
+            ],
+            nodes: [
+              ["SSH Telemetry Polling", "2.5s Refresh"],
+              ["/proc/stat · free · df · ps", "Host Resources"],
+              ["nvidia-smi CSV Probe", "VRAM / Temp / Power"]
+            ],
+            tip: "You can also click \"Telemetry\" on any Windows or Desktop Linux host to inspect live hardware & process stats."
+          },
+          {
+            tab: "5. Split View Debugging",
+            title: "Scenario 5: Terminals + Files + Live Viewport in One Window",
+            summary: "Ideal for debugging GUI apps, visual simulations, or remote workflows where you need command execution and visual feedback simultaneously.",
+            steps: [
+              "Press Ctrl+3 to enter Split View (Hybrid Layout).",
+              "Drag the sidebar edge or center splitter to tune pane proportions, or press Ctrl+B to collapse the sidebar.",
+              "Launch your app in the center terminal while watching and interacting on the right viewport; click Pause or Capture PNG anytime.",
+              "Press Ctrl+Shift+T anytime to switch between Obsidian Dark and Alabaster Light themes."
+            ],
+            nodes: [
+              ["Left (Collapsible)", "Host Search / SFTP Drag & Drop"],
+              ["Center (Dual Terminals)", "SSH A + SSH B Live Shells"],
+              ["Right (Viewport / HUD)", "Remote Screen or GPU Telemetry"]
+            ],
+            tip: "Click the monitor icon on any terminal pane header to immediately target that host in the screen viewport."
+          }
+        ],
+        shortcuts: [
+          ["Ctrl + B", "Global", "Collapse / expand left Hosts & SFTP sidebar"],
+          ["Ctrl + 1 / 2 / 3", "Global", "Switch Terminal / Screen / Split View"],
+          ["Ctrl + Shift + T", "Global", "Toggle Obsidian Dark / Alabaster Light theme"],
+          ["Ctrl + C", "Terminal", "Copy selected text; sends SIGINT when nothing is selected"],
+          ["Ctrl + Shift + V", "Terminal", "Paste clipboard into terminal (respects Sync Input)"],
+          ["↑ / ↓", "Quick Command Bar", "Navigate previous quick/broadcast command history"],
+          ["Esc", "Modal", "Close active input or confirmation dialog"]
+        ],
+        faqs: [
+          ["What should I note when testing Screen Control on localhost?", "Uncheck \"Allow Control\" in the top bar or \"Input\" in the screen toolbar before streaming your own local desktop to prevent recursive picture-in-picture mouse clicks."],
+          ["What if the remote machine isn't running oh-mytodesk?", "oh-mytodesk automatically falls back to the Telemetry HUD without errors. You can also click \"RDP Tunnel\" or launch system ToDesk from the toolbar."],
+          ["Are plaintext SSH passwords saved to disk?", "Never. Saving host presets only stores hostname, IP, port, username, and key path in ~/.oh-mytodesk/saved_hosts.json."]
+        ]
+      }
+    };
+
+    const guide = {
+      theme: localStorage.getItem("ohmytodesk.theme") || "dark",
+      lang: localStorage.getItem("ohmytodesk.lang") || "zh",
+      activeScenario: 0,
+
+      init() {
+        this.applyTheme(this.theme);
+        this.render();
+      },
+      applyTheme(t) {
+        this.theme = t === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", this.theme);
+        localStorage.setItem("ohmytodesk.theme", this.theme);
+        const sun = document.querySelector(".ico-sun");
+        const moon = document.querySelector(".ico-moon");
+        if (sun) sun.classList.toggle("hidden", this.theme !== "dark");
+        if (moon) moon.classList.toggle("hidden", this.theme === "dark");
+      },
+      toggleTheme() {
+        this.applyTheme(this.theme === "dark" ? "light" : "dark");
+      },
+      toggleLang() {
+        this.lang = this.lang === "zh" ? "en" : "zh";
+        localStorage.setItem("ohmytodesk.lang", this.lang);
+        this.render();
+      },
+      selectScenario(idx) {
+        this.activeScenario = idx;
+        this.renderScenario();
+
+        document.getElementById("sshKeyCards").innerHTML = d.ssh_key_ways
+          .map(([kicker, title, desc, code]) => `
+            <div class="card">
+              <div class="card-kicker">${kicker}</div>
+              <h3>${title}</h3>
+              <p>${desc}</p>
+              <pre class="code-block"><code>${code}</code></pre>
+            </div>
+          `).join("");
+
+        document.getElementById("osMatrixBody").innerHTML = d.os_matrix
+          .map(([os, ssh, sftp, scr, hud]) => `<tr><td><strong>${os}</strong></td><td>${ssh}</td><td>${sftp}</td><td>${scr}</td><td>${hud}</td></tr>`)
+          .join("");
+
+        document.getElementById("osHostNote").textContent = d.os_host_note;
+      },
+      render() {
+        const d = GUIDE_DATA[this.lang];
+        document.documentElement.lang = this.lang === "en" ? "en" : "zh-CN";
+        document.getElementById("btnLang").textContent = this.lang === "zh" ? "EN" : "中文";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (d[k]) el.textContent = d[k];
+        });
+
+        this.renderScenario();
+
+        document.getElementById("sshKeyCards").innerHTML = d.ssh_key_ways
+          .map(([kicker, title, desc, code]) => `
+            <div class="card">
+              <div class="card-kicker">${kicker}</div>
+              <h3>${title}</h3>
+              <p>${desc}</p>
+              <pre class="code-block"><code>${code}</code></pre>
+            </div>
+          `).join("");
+
+        document.getElementById("osMatrixBody").innerHTML = d.os_matrix
+          .map(([os, ssh, sftp, scr, hud]) => `<tr><td><strong>${os}</strong></td><td>${ssh}</td><td>${sftp}</td><td>${scr}</td><td>${hud}</td></tr>`)
+          .join("");
+
+        document.getElementById("osHostNote").textContent = d.os_host_note;
+
+        document.getElementById("shortcutsBody").innerHTML = d.shortcuts
+          .map(([k, scope, desc]) => `<tr><td><kbd>${k}</kbd></td><td class="mono">${scope}</td><td>${desc}</td></tr>`)
+          .join("");
+
+        document.getElementById("faqList").innerHTML = d.faqs
+          .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
+          .join("");
+      },
+      renderScenario() {
+        const d = GUIDE_DATA[this.lang];
+        const tabsEl = document.getElementById("scenarioTabs");
+        tabsEl.innerHTML = d.scenarios
+          .map((sc, i) => `<button class="sc-tab ${i === this.activeScenario ? "active" : ""}" onclick="guide.selectScenario(${i})">${sc.tab}</button>`)
+          .join("");
+
+        const sc = d.scenarios[this.activeScenario];
+        const nodesHtml = sc.nodes
+          .map(([left, right], i) => `
+            <div class="flow-node"><strong>${left}</strong><span class="mono" style="color:var(--text-muted)">${right}</span></div>
+            ${i < sc.nodes.length - 1 ? `<div class="flow-arrow">↓</div>` : ""}
+          `)
+          .join("");
+
+        document.getElementById("scenarioStage").innerHTML = `
+          <div>
+            <div class="sc-title">${sc.title}</div>
+            <div class="sc-summary">${sc.summary}</div>
+            <ol class="step-list">
+              ${sc.steps.map((s, i) => `<li><span class="step-badge">${i + 1}</span><span>${s}</span></li>`).join("")}
+            </ol>
+          </div>
+          <div class="diagram-box">
+            <div class="diagram-label">${d.diagram_title}</div>
+            <div class="flow-nodes">${nodesHtml}</div>
+            <div class="tip-note">${sc.tip}</div>
+          </div>
+        `;
+      }
+    };
+
+    guide.init();
+  </script>
+</body>
+</html>
